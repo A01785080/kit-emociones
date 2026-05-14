@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit de Emociones - Educativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem;
+            font-size: 15px;
+            cursor: pointer;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .tab-btn:hover {
+            color: #667eea;
+        }
+        
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .emotion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+        
+        .emotion-card {
+            background: #f5f5f5;
+            border: 3px solid transparent;
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .emotion-card:hover {
+            background: #f0f0f0;
+            transform: translateY(-5px);
+        }
+        
+        .emotion-card.selected {
+            border-color: #667eea;
+            background: #f0f2ff;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .emotion-emoji {
+            font-size: 50px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .emotion-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .emotion-details {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+        }
+        
+        .emotion-details h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .emotion-details p {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .emotion-details ul {
+            padding-left: 1.5rem;
+            color: #555;
+        }
+        
+        .emotion-details li {
+            margin: 0.5rem 0;
+        }
+        
+        .situation-card {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+        
+        .situation-card p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .situation-card strong {
+            color: #667eea;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1rem;
+            border: 2px solid #667eea;
+            background: white;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            color: #667eea;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background: #f0f2ff;
+        }
+        
+        .btn.primary {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .btn.primary:hover {
+            background: #5568d3;
+        }
+        
+        .result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border 0.2s;
+        }
+        
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .certificate {
+            text-align: center;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .certificate-icon {
+            font-size: 60px;
+            margin-bottom: 1rem;
+        }
+        
+        .certificate-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .certificate-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .certificate-box {
+            background: white;
+            border: 3px dashed #667eea;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .certificate-text {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 0.5rem;
+        }
+        
+        .certificate-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .skills-list {
+            text-align: left;
+            display: inline-block;
+            margin: 1.5rem 0;
+        }
+        
+        .skill-item {
+            font-size: 13px;
+            color: #333;
+            margin: 0.5rem 0;
+        }
+        
+        .activity-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .info-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Kit de Emociones</h1>
+            <p>Aprende a identificar y entender tus emociones</p>
+        </div>
+        
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 0%;"></div>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="emociones">Identificar</button>
+                <button class="tab-btn" data-tab="situaciones">Situaciones</button>
+                <button class="tab-btn" data-tab="reflexion">Reflexión</button>
+                <button class="tab-btn" data-tab="certificado">Mi Logro</button>
+            </div>
+            
+            <!-- TAB 1: IDENTIFICAR EMOCIONES -->
+            <div id="emociones" class="tab-content active">
+                <div class="activity-title">Identifica las Emociones</div>
+                <p class="info-text">Haz clic en cada emoción para conocerla mejor y descubre cómo se manifiesta en tu cuerpo.</p>
+                
+                <div class="emotion-grid">
+                    <div class="emotion-card" data-emotion="alegría">
+                        <div class="emotion-emoji">😊</div>
+                        <div class="emotion-name">Alegría</div>
+                    </div>
+                    <div class="emotion-card" data-emotion="tristeza">
+                        <div class="emotion-emoji">😢</div>
+                        <div class="emotion-name">Tristeza</div>
+                    </div>
+                    <div class="emotion-card" data-emotion="enojo">
+                        <div class="emotion-emoji">😠</div>
+                        <div class="emotion-name">Enojo</div>
+                    </div>
+                    <div class="emotion-card" data-emotion="miedo">
+                        <div class="emotion-emoji">😨</div>
+                        <div class="emotion-name">Miedo</div>
+                    </div>
+                    <div class="emotion-card" data-emotion="sorpresa">
+                        <div class="emotion-emoji">😲</div>
+                        <div class="emotion-name">Sorpresa</div>
+                    </div>
+                    <div class="emotion-card" data-emotion="calma">
+                        <div class="emotion-emoji">😌</div>
+                        <div class="emotion-name">Calma</div>
+                    </div>
+                </div>
+                
+                <div id="emotion-details"></div>
+            </div>
+            
+            <!-- TAB 2: SITUACIONES -->
+            <div id="situaciones" class="tab-content">
+                <div class="activity-title">¿Qué Emoción Sientes?</div>
+                <p class="info-text">Responde qué emoción sientes en cada situación. ¡Practica identificando emociones en contextos reales!</p>
+                
+                <div id="situations-container"></div>
+            </div>
+            
+            <!-- TAB 3: REFLEXIÓN -->
+            <div id="reflexion" class="tab-content">
+                <div class="activity-title">Mi Diario de Emociones</div>
+                <p class="info-text">Escribe sobre una emoción que sentiste hoy. Reflexionar nos ayuda a entendernos mejor.</p>
+                
+                <div class="form-group">
+                    <label>¿Qué emoción sentiste?</label>
+                    <select id="emotion-select">
+                        <option>Elige una emoción...</option>
+                        <option value="alegría">Alegría 😊</option>
+                        <option value="tristeza">Tristeza 😢</option>
+                        <option value="enojo">Enojo 😠</option>
+                        <option value="miedo">Miedo 😨</option>
+                        <option value="sorpresa">Sorpresa 😲</option>
+                        <option value="calma">Calma 😌</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Qué pasó? (Describe la situación)</label>
+                    <textarea id="situation-text" placeholder="Escribe aquí qué sucedió..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Cómo reaccionaste? (¿Qué hiciste o dijiste?)</label>
+                    <textarea id="reaction-text" placeholder="Escribe aquí cómo respondiste..."></textarea>
+                </div>
+                
+                <button class="btn primary" onclick="guardarReflex()">💾 Guardar mi reflexión</button>
+                <div id="reflection-result"></div>
+            </div>
+            
+            <!-- TAB 4: CERTIFICADO -->
+            <div id="certificado" class="tab-content">
+                <div class="certificate">
+                    <div class="certificate-icon">🌟</div>
+                    <div class="certificate-title">¡Felicidades!</div>
+                    <div class="certificate-subtitle">Has completado el Kit de Emociones</div>
+                    
+                    <div class="certificate-box">
+                        <div class="certificate-text">CERTIFICADO DE APRENDIZAJE</div>
+                        <div class="certificate-name">Experto en Emociones</div>
+                        <p style="font-size: 12px; color: #666;">Por completar exitosamente el programa educativo de identificación y comprensión de emociones</p>
+                    </div>
+                    
+                    <p style="font-size: 13px; color: #333; margin-bottom: 1rem; font-weight: 600;">Habilidades que aprendiste:</p>
+                    <div class="skills-list">
+                        <div class="skill-item">✓ Identificar 6 emociones básicas</div>
+                        <div class="skill-item">✓ Reconocer emociones en situaciones</div>
+                        <div class="skill-item">✓ Reflexionar sobre tus reacciones</div>
+                        <div class="skill-item">✓ Expresar sentimientos de forma sana</div>
+                        <div class="skill-item">✓ Desarrollar inteligencia emocional</div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button class="btn primary" onclick="reiniciar()">🔄 Volver a empezar</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Kit Educativo de Emociones © 2024 | Para aprender inteligencia emocional
+        </div>
+    </div>
+
+    <script>
+        const emotionInfo = {
+            alegría: {
+                desc: "La alegría es una emoción positiva que sientes cuando algo bueno sucede o estás feliz.",
+                signals: ["Sonríes mucho", "Quieres jugar y estar con otros", "Tienes mucha energía", "Sientes tu corazón ligero"]
+            },
+            tristeza: {
+                desc: "La tristeza es una emoción que sientes cuando pierdes algo importante o algo no sale como esperabas.",
+                signals: ["Quieres estar solo", "Tienes ganas de llorar", "Sientes el cuerpo pesado", "No tienes ganas de jugar"]
+            },
+            enojo: {
+                desc: "El enojo es cuando algo te molesta mucho o sientes que te trataron injustamente.",
+                signals: ["Fruncís el ceño", "Hablas fuerte o gritas", "Tus puños se cierran", "Quieres dar puñetazos"]
+            },
+            miedo: {
+                desc: "El miedo es una emoción que sientes cuando algo te asusta o te preocupa que algo malo suceda.",
+                signals: ["Tu corazón late rápido", "Quieres esconderte", "Sientes tensión en los músculos", "Tiemblas un poco"]
+            },
+            sorpresa: {
+                desc: "La sorpresa es cuando algo inesperado sucede, puede ser bueno o malo.",
+                signals: ["Abres mucho los ojos", "Saltas o das un salto", "No sabes qué decir", "Sientes una descarga de energía"]
+            },
+            calma: {
+                desc: "La calma es cuando te sientes tranquilo, relajado y en paz contigo mismo.",
+                signals: ["Respiras lentamente y profundo", "Te sientes seguro y protegido", "Puedes pensar con claridad", "Tus músculos están relajados"]
+            }
+        };
+
+        const situations = [
+            { text: "Tu amigo te invita a su fiesta de cumpleaños", correct: "alegría" },
+            { text: "Pierdes tu juguete o cosa favorita", correct: "tristeza" },
+            { text: "Alguien te quita tu turno sin permiso", correct: "enojo" },
+            { text: "Ves una película de miedo o algo que te asusta", correct: "miedo" },
+            { text: "Recibes un regalo que no esperabas", correct: "sorpresa" },
+            { text: "Estás meditando o descansando en un lugar tranquilo", correct: "calma" }
+        ];
+
+        let emotionSelected = null;
+        let situationAnswers = 0;
+
+        function updateProgress() {
+            let total = 1 + situations.length + 1;
+            let completed = (emotionSelected ? 1 : 0) + situationAnswers + (document.getElementById('reflection-result').innerHTML ? 1 : 0);
+            let percentage = (completed / total * 100);
+            document.getElementById('progress').style.width = percentage + '%';
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabName = this.dataset.tab;
+                
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                
+                document.getElementById(tabName).classList.add('active');
+                this.classList.add('active');
+            });
+        });
+
+        // Emotion cards
+        document.querySelectorAll('.emotion-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const emotion = this.dataset.emotion;
+                emotionSelected = emotion;
+                
+                document.querySelectorAll('.emotion-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                const details = emotionInfo[emotion];
+                document.getElementById('emotion-details').innerHTML = `
+                    <div class="emotion-details">
+                        <h3>Sobre la ${emotion.charAt(0).toUpperCase() + emotion.slice(1)}</h3>
+                        <p>${details.desc}</p>
+                        <p style="margin: 0; font-weight: 600; color: #333;">Señales en tu cuerpo:</p>
+                        <ul>
+                            ${details.signals.map(s => '<li>👉 ' + s + '</li>').join('')}
+                        </ul>
+                    </div>
+                `;
+                
+                updateProgress();
+            });
+        });
+
+        // Situations
+        const situationsContainer = document.getElementById('situations-container');
+        situations.forEach((sit, idx) => {
+            situationsContainer.innerHTML += `
+                <div class="situation-card">
+                    <p><strong>Situación ${idx + 1}:</strong> ${sit.text}</p>
+                    <div class="buttons" id="sit-${idx}">
+                        <button class="btn" onclick="checkAnswer(${idx}, 'alegría')">😊 Alegría</button>
+                        <button class="btn" onclick="checkAnswer(${idx}, 'tristeza')">😢 Tristeza</button>
+                        <button class="btn" onclick="checkAnswer(${idx}, 'enojo')">😠 Enojo</button>
+                        <button class="btn" onclick="checkAnswer(${idx}, 'miedo')">😨 Miedo</button>
+                        <button class="btn" onclick="checkAnswer(${idx}, 'sorpresa')">😲 Sorpresa</button>
+                        <button class="btn" onclick="checkAnswer(${idx}, 'calma')">😌 Calma</button>
+                    </div>
+                    <div id="result-${idx}"></div>
+                </div>
+            `;
+        });
+
+        window.checkAnswer = (idx, emotion) => {
+            const correct = situations[idx].correct === emotion;
+            const resultDiv = document.getElementById('result-' + idx);
+            
+            if (correct) {
+                resultDiv.innerHTML = '<div class="result success">✓ ¡Correcto! Excelente trabajo. Identificaste bien la emoción.</div>';
+                situationAnswers++;
+            } else {
+                resultDiv.innerHTML = `<div class="result error">⚠ No es correcto. La respuesta es: <strong>${situations[idx].correct}</strong></div>`;
+            }
+            
+            document.getElementById('sit-' + idx).style.display = 'none';
+            updateProgress();
+        };
+
+        window.guardarReflex = () => {
+            const emotion = document.getElementById('emotion-select').value;
+            const situation = document.getElementById('situation-text').value;
+            const reaction = document.getElementById('reaction-text').value;
+            
+            if (!emotion || emotion === 'Elige una emoción...' || !situation || !reaction) {
+                alert('⚠️ Completa todos los campos antes de guardar.');
+                return;
+            }
+            
+            const result = document.getElementById('reflection-result');
+            result.innerHTML = `<div class="result success">✓ ¡Excelente reflexión sobre tu ${emotion}! Guardar tus emociones te ayuda a entenderte mejor y crecer emocionalmente.</div>`;
+            
+            updateProgress();
+        };
+
+        window.reiniciar = () => {
+            location.reload();
+        };
+
+        updateProgress();
+    </script>
+</body>
+</html>
